@@ -1,0 +1,400 @@
+{
+  "info": {
+    "_postman_id": "15b87e8e-736e-4919-834f-9dcac44cfcfc",
+    "name": "Finance Backend APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39682547"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sreekanth\",\n  \"email\": \"sree@gmail.com\",\n  \"role\": \"ADMIN\",\n  \"active\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/users?role=ADMIN",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "users"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "ADMIN"
+            }
+          ]
+        },
+        "description": "Creates a new user in the system. Only ADMIN role is allowed.\n\n{ \"id\": 1, \"name\": \"Sreekanth\", \"email\": \"sree@gmail.com\", \"role\": \"ADMIN\", \"active\": true}"
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/users?role=VIEWER",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "users"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "VIEWER"
+            }
+          ]
+        },
+        "description": "This Can be accessed By all Roles"
+      },
+      "response": []
+    },
+    {
+      "name": "Get User By Id",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Update users",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rahul\",\n  \"email\": \"rahul@gmail.com\",\n  \"role\": \"ANALYST\",\n  \"active\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/users/2?role=ADMIN",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "users",
+            "2"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "ADMIN"
+            }
+          ]
+        },
+        "description": "Only Admin Can Update the data"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Users",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/users/2?role=ADMIN",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "users",
+            "2"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "ADMIN"
+            }
+          ]
+        },
+        "description": "Only Admin Can Delete The Data"
+      },
+      "response": []
+    },
+    {
+      "name": "Toggle user status",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/users/3/toggle?role=ADMIN",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "users",
+            "3",
+            "toggle"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "ADMIN"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Record",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 5000,\n  \"type\": \"INCOME\",\n  \"category\": \"Salary\",\n  \"date\": \"2026-04-03\",\n  \"note\": \"Monthly salary\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/records?role=ADMIN",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "records"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "ADMIN"
+            }
+          ]
+        },
+        "description": "Only admin can create the financial Records\n\n{ \"id\": 9, \"amount\": 5000.0, \"type\": \"INCOME\", \"category\": \"Salary\", \"date\": \"2026-04-03\", \"note\": \"Monthly salary\"}"
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Records",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/records?role=VIEWER",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "records"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "VIEWER"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update Records",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"id\": 2,\n    \"amount\": 8000.0,\n    \"type\": \"INCOME\",\n    \"category\": \"Salary\",\n    \"date\": \"2026-04-05\",\n    \"note\": \"Monthly salary+Bonus\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/records/2?role=ADMIN",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "records",
+            "2"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "ADMIN"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Record By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/records/3?role=VIEWER",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "records",
+            "3"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "VIEWER"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Record By Id",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/records/2?role=ADMIN",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "records",
+            "2"
+          ],
+          "query": [
+            {
+              "key": "role",
+              "value": "ADMIN"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter By Type",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/records/type?type=INCOME",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "records",
+            "type"
+          ],
+          "query": [
+            {
+              "key": "type",
+              "value": "INCOME"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter By Category",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Filter By Date",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/records/date?date=2026-04-03",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "records",
+            "date"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-04-03"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Total Income",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Total Expense",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Net Balance",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}
