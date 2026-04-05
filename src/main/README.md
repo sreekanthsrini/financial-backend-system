@@ -64,6 +64,17 @@ spring.datasource.password=your_password
 
 ### 4. Install Dependencies & Run Application
 
+
+Dependencies Used
+
+spring-boot-starter-web
+spring-boot-starter-data-jpa
+spring-boot-starter-validation
+mysql-connector-j
+lombok
+spring-boot-devtools
+spring-boot-starter-test
+
 ```bash
 ./mvnw spring-boot:run
 ```
